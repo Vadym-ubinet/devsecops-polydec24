@@ -1,8 +1,12 @@
-name: Exercise 3
+name: Exercise 4
 run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
 on: [push]
+
+permissions:
+  contents: read
+
 jobs:
-  Build-Test-SCA:
+  Build-Test-4th-exercise:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository code
@@ -19,3 +23,13 @@ jobs:
 
       - name: Test
         run: npm test
+
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+      - name: SAST - scan source code
+        uses: bearer/bearer-action@v2
+        with:
+          severity: critical
